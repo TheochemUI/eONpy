@@ -1,32 +1,24 @@
 [project]
 name = "eONpy"
 version = "0.0.1"
-description = "Python bindings for eon client v2"
+description = "Forwards to pyeonclient, the Python bindings of the eOn client"
 authors = [
     {name = "Rohit Goswami", email = "rgoswami@ieee.org"},
 ]
-
-dependencies = [
-    "numpy>=1.26.4",
-    "pybind11>=2.12.0",
-]
-requires-python = ">=3.9"
 readme = "readme.md"
 license = {text = "MIT"}
+requires-python = ">=3.12"
+dependencies = ["pyeonclient>=0.5.1"]
+classifiers = [
+    "Development Status :: 7 - Inactive",
+    "License :: OSI Approved :: MIT License",
+]
+
+[project.urls]
+Successor = "https://pypi.org/project/pyeonclient/"
+Documentation = "https://eondocs.org/user_guide/pyeonclient.html"
+Repository = "https://github.com/TheochemUI/eONpy"
 
 [build-system]
-# These are all that are seen by pip install .
-requires = ["pybind11", "meson-python", "numpy"]
-build-backend = "mesonpy"
-# Important, tells pip how to install the package
-[tool.meson-python.args]
-setup = [
-'-Dwrap_mode=forcefallback',
-# ^-- collects subprojects, see https://github.com/ERGO-Code/HiGHS/pull/1343#discussion_r1252446966
-]
-# Skip during installation to prevent local RPATH stripping issues
-# See: https://github.com/mesonbuild/meson-python/discussions/410
-install = ['--skip-subprojects']
-# Include so auditwheel on the CI can correctly generate wheels
-# See: https://github.com/ERGO-Code/HiGHS/pull/1343/files
-dist = ['--include-subprojects']
+requires = ["flit_core>=3.11,<5"]
+build-backend = "flit_core.buildapi"
