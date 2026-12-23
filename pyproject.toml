@@ -5,7 +5,7 @@ description = "Forwards to pyeonclient, the Python bindings of the eOn client"
 authors = [
     {name = "Rohit Goswami", email = "rgoswami@ieee.org"},
 ]
-readme = "readme.md"
+readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.12"
 dependencies = ["pyeonclient>=0.5.1"]
